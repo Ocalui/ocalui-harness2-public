@@ -4,7 +4,13 @@ import argparse
 from datetime import datetime, timezone
 from pathlib import Path
 
-from harness2_lab.daily import DAILY_QUESTION_BANK, append_distilled_insight, append_raw_thought
+from harness2_lab.daily import (
+    DAILY_QUESTION_BANK,
+    append_distilled_insight,
+    append_raw_thought,
+    compute_creator_stats,
+    load_distilled_insights,
+)
 from harness2_lab.runner import run_tri_tenet_round
 from harness2_lab.schemas import InsightEntry
 from harness2_lab.snapshot import build_cv_snapshot
@@ -31,6 +37,8 @@ def main() -> None:
 
     run_p = sub.add_parser("run-round", help="Execute Sensor -> Arbitrator -> Executor -> Memory tri-tenet round")
     run_p.add_argument("--round-id", default=None)
+
+    sub.add_parser("stats", help="Display creator gamification XP, streak, tenet balance, and badges")
 
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
@@ -66,6 +74,14 @@ def main() -> None:
         bundle = run_tri_tenet_round(project_root=root, round_id=args.round_id)
         print(f"Completed {bundle.round_id} | CV SHA-256: {bundle.cv_base_sha256[:16]}...")
         print(f"Exported verified bundle -> {root / 'public' / 'data' / 'harness2-round.json'}")
+    elif args.cmd == "stats":
+        insights = load_distilled_insights(root / "data" / "insights" / "distilled.jsonl")
+        stats = compute_creator_stats(insights)
+        print(f"Creator XP:      {stats.xp}")
+        print(f"Streak:          {stats.streak_days}d")
+        print(f"Total Insights:  {stats.total_insights}")
+        print(f"Tenet Coverage:  {stats.tenet_coverage}")
+        print(f"Badges:          {', '.join(stats.unlocked_badges) if stats.unlocked_badges else 'none'}")
 
 
 if __name__ == "__main__":

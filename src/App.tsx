@@ -113,6 +113,10 @@ export function App() {
   const [lang, setLang] = useState<Lang>('en');
   const [spatialExploded, setSpatialExploded] = useState<boolean>(true);
   const [activePacketTab, setActivePacketTab] = useState<'evidence' | 'dispatch' | 'receipt'>('evidence');
+  const [visitedTenets, setVisitedTenets] = useState<Set<Tenet>>(() => new Set(['quality']));
+  const [visitedStages, setVisitedStages] = useState<Set<Stage>>(() => new Set(['composed']));
+  const [visitedLangs, setVisitedLangs] = useState<Set<Lang>>(() => new Set(['en']));
+  const [inspectedPackets, setInspectedPackets] = useState<boolean>(false);
 
   const stageHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
@@ -165,6 +169,7 @@ export function App() {
   };
 
   const openPacketInspector = () => {
+    setInspectedPackets(true);
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (typeof dialog.showModal === 'function') {
@@ -189,6 +194,15 @@ export function App() {
   const ownerMeta = TENET_OWNER_META[tenet];
   const activeSub = tenetBundle.subsections[section];
   const activeStageView = activeSub.stages[stage];
+
+  const proofMilestones = [
+    { id: 'tenets', done: visitedTenets.size === 3, label: lang === 'en' ? 'Tri-Tenet Explorer' : 'Explorador Tri-Tenet' },
+    { id: 'stages', done: visitedStages.size === 3, label: lang === 'en' ? 'Harness² Scrubber' : 'Escaneo Harness²' },
+    { id: 'bilingual', done: visitedLangs.size === 2, label: lang === 'en' ? 'Bilingual Auditor' : 'Auditor Bilingue' },
+    { id: 'packets', done: inspectedPackets, label: lang === 'en' ? 'Goldfish Inspector' : 'Inspector Goldfish' },
+  ];
+  const unlockedProofs = proofMilestones.filter((m) => m.done).length;
+  const visitorXp = unlockedProofs * 25;
 
   return (
     <div className="app-shell" data-tenet={tenet}>
@@ -215,7 +229,13 @@ export function App() {
           <button
             type="button"
             className="btn-outline touch-floor rounded-sm prose-eyebrow"
-            onClick={() => setLang((prev) => (prev === 'en' ? 'es' : 'en'))}
+            onClick={() =>
+              setLang((prev) => {
+                const next: Lang = prev === 'en' ? 'es' : 'en';
+                setVisitedLangs((s) => new Set(s).add(next));
+                return next;
+              })
+            }
             aria-label="Toggle language EN or ES"
           >
             {lang === 'en' ? 'EN // ES' : 'ES // EN'}
@@ -279,7 +299,12 @@ export function App() {
                 type="button"
                 className="btn-control touch-floor prose-eyebrow"
                 aria-pressed={tenet === t}
-                onClick={() => runViewTransition(() => setTenet(t), true)}
+                onClick={() =>
+                  runViewTransition(() => {
+                    setTenet(t);
+                    setVisitedTenets((s) => new Set(s).add(t));
+                  }, true)
+                }
               >
                 {bundle.tenets[t].label[lang]}
               </button>
@@ -293,7 +318,12 @@ export function App() {
                 type="button"
                 className="btn-control touch-floor prose-eyebrow"
                 aria-pressed={stage === st}
-                onClick={() => runViewTransition(() => setStage(st), true)}
+                onClick={() =>
+                  runViewTransition(() => {
+                    setStage(st);
+                    setVisitedStages((s) => new Set(s).add(st));
+                  }, true)
+                }
               >
                 {copy.stageLabels[st]}
               </button>
@@ -308,6 +338,32 @@ export function App() {
           >
             {spatialExploded ? copy.spatialExploded : copy.spatialFlat}
           </button>
+        </div>
+
+        <div
+          data-testid="visitor-gamification-bar"
+          className="prose-mono-data rounded-sm"
+          style={{
+            marginTop: '0.75rem',
+            padding: '0.55rem 0.75rem',
+            border: '1px solid hsl(var(--hairline))',
+            background: 'hsl(var(--surface))',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            gap: '0.5rem',
+            alignItems: 'center',
+          }}
+        >
+          <span>
+            {lang === 'en' ? 'Visitor Proof' : 'Prueba Visitante'}: {visitorXp} / 100 XP ({unlockedProofs} / 4){' '}
+            [{proofMilestones.map((m) => (m.done ? `[x] ${m.label}` : `[ ] ${m.label}`)).join(' · ')}]
+          </span>
+          <span>
+            {lang === 'en' ? 'Creator Loop' : 'Ciclo Creador'}: {bundle.creator_stats.xp} XP //{' '}
+            {bundle.creator_stats.streak_days}d {lang === 'en' ? 'streak' : 'racha'} //{' '}
+            {bundle.creator_stats.unlocked_badges.length} {lang === 'en' ? 'badges' : 'insignias'}
+          </span>
         </div>
       </section>
 

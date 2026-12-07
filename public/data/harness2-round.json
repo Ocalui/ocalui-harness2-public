@@ -1,6 +1,6 @@
 {
   "round_id": "round-20261207",
-  "generated_at": "2026-12-07T22:43:21.775452+00:00",
+  "generated_at": "2026-12-07T22:57:15.260300+00:00",
   "cv_base_sha256": "6978c6490041413b04fb541e633b965663c9095491d9736813c44bdea24f5174",
   "source_mode": "local_wiki_fallback",
   "files_hashed_count": 12,
@@ -15,6 +15,20 @@
     "transmissions",
     "contact"
   ],
+  "creator_stats": {
+    "total_insights": 1,
+    "streak_days": 1,
+    "xp": 48,
+    "tenet_coverage": {
+      "creative": 0,
+      "quality": 1,
+      "operational": 0
+    },
+    "unlocked_badges": [
+      "first-thought",
+      "high-signal"
+    ]
+  },
   "tenets": {
     "creative": {
       "tenet": "creative",

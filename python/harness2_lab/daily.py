@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+from datetime import datetime, timedelta
 from pathlib import Path
-from harness2_lab.schemas import InsightEntry, Layer, SectionId, Tenet
+from harness2_lab.schemas import CreatorGamificationStats, InsightEntry, Layer, SectionId, Tenet
 
 DAILY_QUESTION_BANK: tuple[tuple[Tenet, SectionId, Layer, str], ...] = (
     (
@@ -64,3 +65,40 @@ def load_distilled_insights(jsonl_path: Path) -> list[InsightEntry]:
         if stripped:
             entries.append(InsightEntry.model_validate_json(stripped))
     return entries
+
+
+def compute_creator_stats(insights: list[InsightEntry]) -> CreatorGamificationStats:
+    """Compute creator-loop XP, consecutive insight streak, tenet coverage, and deterministic badges."""
+    total_insights = len(insights)
+    xp = int(round(sum(50.0 * entry.quality_score for entry in insights)))
+    coverage: dict[Tenet, int] = {"creative": 0, "quality": 0, "operational": 0}
+    for entry in insights:
+        coverage[entry.tenet] += 1
+
+    unique_dates = sorted({datetime.strptime(entry.date, "%Y-%m-%d").date() for entry in insights})
+    streak_days = 0
+    if unique_dates:
+        streak_days = 1
+        cursor = unique_dates[-1]
+        date_set = set(unique_dates)
+        while (cursor - timedelta(days=1)) in date_set:
+            streak_days += 1
+            cursor = cursor - timedelta(days=1)
+
+    badges: list[str] = []
+    if total_insights >= 1:
+        badges.append("first-thought")
+    if all(count >= 1 for count in coverage.values()):
+        badges.append("tri-tenet-balanced")
+    if streak_days >= 3:
+        badges.append("streak-3d")
+    if total_insights >= 1 and (sum(e.quality_score for e in insights) / total_insights) >= 0.90:
+        badges.append("high-signal")
+
+    return CreatorGamificationStats(
+        total_insights=total_insights,
+        streak_days=streak_days,
+        xp=xp,
+        tenet_coverage=coverage,
+        unlocked_badges=badges,
+    )

@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 
-from harness2_lab.daily import load_distilled_insights
+from harness2_lab.daily import compute_creator_stats, load_distilled_insights
 from harness2_lab.gates import verify_stage_view
 from harness2_lab.rag import HybridRetriever
 from harness2_lab.schemas import (
@@ -569,6 +569,7 @@ def run_tri_tenet_round(
         shared_facts_count=snap.verified_facts_count,
         daily_insights_count=len(insights),
         manifest_order=list(SECTION_MANIFEST),
+        creator_stats=compute_creator_stats(insights),
         tenets=tenet_bundles,
     )
 

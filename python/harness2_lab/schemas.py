@@ -181,6 +181,14 @@ class TenetBundle(BaseModel):
     library_lessons: list[str]
 
 
+class CreatorGamificationStats(BaseModel):
+    total_insights: int
+    streak_days: int
+    xp: int
+    tenet_coverage: dict[Tenet, int]
+    unlocked_badges: list[str]
+
+
 class HarnessRoundBundle(BaseModel):
     round_id: str
     generated_at: str
@@ -190,4 +198,5 @@ class HarnessRoundBundle(BaseModel):
     shared_facts_count: int
     daily_insights_count: int
     manifest_order: list[SectionId]
+    creator_stats: CreatorGamificationStats
     tenets: dict[Tenet, TenetBundle]

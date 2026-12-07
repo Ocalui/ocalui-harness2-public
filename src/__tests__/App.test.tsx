@@ -73,4 +73,22 @@ describe('Harness² Lab Interactive Spatial Portfolio', () => {
     expect(screen.getByText(/03 Portfolio \/\/ 03 \/\/ Composed Harness/i)).toBeInTheDocument();
     expect(container.textContent).not.toContain('—');
   });
+
+  it('tracks zero-PII visitor proof XP to 100/100 and displays real creator stats', () => {
+    const { container } = render(<App />);
+
+    const bar = screen.getByTestId('visitor-gamification-bar');
+    expect(bar).toHaveTextContent('0 / 100 XP (0 / 4)');
+    expect(bar).toHaveTextContent(`Creator Loop: ${rawRound.creator_stats.xp} XP`);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Creative' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Operational' }));
+    fireEvent.click(screen.getByRole('button', { name: /01 \/\/ Base CV/i }));
+    fireEvent.click(screen.getByRole('button', { name: /02 \/\/ Candidate Probe/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Toggle language EN or ES/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Inspeccionar YAML y 8 Componentes/i }));
+
+    expect(bar).toHaveTextContent('100 / 100 XP (4 / 4)');
+    expect(container.textContent).not.toContain('—');
+  });
 });

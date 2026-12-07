@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 import shutil
 
-from harness2_lab.daily import append_distilled_insight, append_raw_thought
+from harness2_lab.daily import append_distilled_insight, append_raw_thought, compute_creator_stats
 from harness2_lab.gates import verify_stage_view
 from harness2_lab.rag import HybridRetriever, WikiChunk
 from harness2_lab.runner import run_tri_tenet_round
@@ -117,6 +117,81 @@ def test_end_to_end_tri_tenet_round_shares_identical_cv_hash(tmp_path: Path):
         assert "RECEIPT_PACKET" in tb.packets_yaml.receipt
 
     assert (tmp_path / "public" / "data" / "harness2-round.json").exists()
+    assert bundle.creator_stats.total_insights == 1
+    assert bundle.creator_stats.xp > 0
+
+
+def test_creator_gamification_stats_streaks_and_badges():
+    empty = compute_creator_stats([])
+    assert empty.total_insights == 0
+    assert empty.streak_days == 0
+    assert empty.xp == 0
+    assert empty.unlocked_badges == []
+
+    three_day_balanced = [
+        InsightEntry(
+            date="2026-12-05",
+            tenet="creative",
+            section="portfolio",
+            layer="L1",
+            question="Q1",
+            answer="A1",
+            quality_score=0.90,
+        ),
+        InsightEntry(
+            date="2026-12-06",
+            tenet="quality",
+            section="experience",
+            layer="L0",
+            question="Q2",
+            answer="A2",
+            quality_score=0.92,
+        ),
+        InsightEntry(
+            date="2026-12-07",
+            tenet="operational",
+            section="brands",
+            layer="L2",
+            question="Q3",
+            answer="A3",
+            quality_score=0.94,
+        ),
+    ]
+    stats = compute_creator_stats(three_day_balanced)
+    assert stats.total_insights == 3
+    assert stats.streak_days == 3
+    assert stats.xp == 138
+    assert stats.tenet_coverage == {"creative": 1, "quality": 1, "operational": 1}
+    assert set(stats.unlocked_badges) == {
+        "first-thought",
+        "tri-tenet-balanced",
+        "streak-3d",
+        "high-signal",
+    }
+
+    broken_streak = [
+        InsightEntry(
+            date="2026-12-01",
+            tenet="creative",
+            section="portfolio",
+            layer="L0",
+            question="Q1",
+            answer="A1",
+            quality_score=0.80,
+        ),
+        InsightEntry(
+            date="2026-12-07",
+            tenet="creative",
+            section="portfolio",
+            layer="L0",
+            question="Q2",
+            answer="A2",
+            quality_score=0.80,
+        ),
+    ]
+    broken_stats = compute_creator_stats(broken_streak)
+    assert broken_stats.streak_days == 1
+    assert broken_stats.unlocked_badges == ["first-thought"]
 
 
 def test_snapshot_defaults_to_local_wiki_fallback_without_env(monkeypatch):

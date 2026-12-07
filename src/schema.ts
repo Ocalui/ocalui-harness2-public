@@ -89,6 +89,18 @@ export const TenetBundleSchema = z.object({
   library_lessons: z.array(z.string()),
 });
 
+export const CreatorGamificationStatsSchema = z.object({
+  total_insights: z.number(),
+  streak_days: z.number(),
+  xp: z.number(),
+  tenet_coverage: z.object({
+    creative: z.number(),
+    quality: z.number(),
+    operational: z.number(),
+  }),
+  unlocked_badges: z.array(z.string()),
+});
+
 export const HarnessRoundBundleSchema = z.object({
   round_id: z.string(),
   generated_at: z.string(),
@@ -98,6 +110,7 @@ export const HarnessRoundBundleSchema = z.object({
   shared_facts_count: z.number(),
   daily_insights_count: z.number(),
   manifest_order: z.array(SectionIdSchema).length(7),
+  creator_stats: CreatorGamificationStatsSchema,
   tenets: z.object({
     creative: TenetBundleSchema,
     quality: TenetBundleSchema,
