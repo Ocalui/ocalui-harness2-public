@@ -59,6 +59,15 @@ STUB_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"//\s*" + "similar to above", re.IGNORECASE),
 )
 
+NOTEBOOK_URL_RE = re.compile(r"notebook" + r"\.google\.com/notebook/", re.IGNORECASE)
+PERSONAL_EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@" + r"gmail\.com\b", re.IGNORECASE)
+XSS_SINK_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("dangerously" + "SetInnerHTML", re.compile(r"\b" + "dangerously" + "SetInnerHTML" + r"\b")),
+    ("innerHTML assignment", re.compile(r"\b" + "inner" + r"HTML\s*=")),
+    ("eval() call", re.compile(r"\b" + "ev" + r"al\s*\(")),
+    ("new Function() call", re.compile(r"\bnew\s+" + "Func" + r"tion\s*\(")),
+)
+
 
 def _iter_candidate_files(root: Path) -> list[Path]:
     git_dir = root / ".git"
@@ -117,6 +126,17 @@ def scan_repository(root: Path) -> list[str]:
 
         if rel.startswith(NDA_SCAN_PREFIXES) and NDA_RE.search(text):
             violations.append(f"{rel}: contains restricted NDA employer reference")
+
+        if NOTEBOOK_URL_RE.search(text):
+            violations.append(f"{rel}: contains private notebook URL")
+
+        if rel != "python/tests/test_pipeline.py" and PERSONAL_EMAIL_RE.search(text):
+            violations.append(f"{rel}: contains personal email address")
+
+        if rel.startswith("src/"):
+            for xss_label, xss_pat in XSS_SINK_PATTERNS:
+                if xss_pat.search(text):
+                    violations.append(f"{rel}: unsafe DOM/XSS sink ({xss_label})")
 
         if rel.startswith("src/") or rel.startswith("plugins/"):
             for stub_pat in STUB_PATTERNS:

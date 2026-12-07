@@ -1,7 +1,7 @@
 {
   "round_id": "round-20261207",
-  "generated_at": "2026-12-07T22:28:53.362682+00:00",
-  "cv_base_sha256": "a824eeb72a1e1cace659161c1b660690affc7bd93cc815d432aa330b59f100b1",
+  "generated_at": "2026-12-07T22:43:21.775452+00:00",
+  "cv_base_sha256": "6978c6490041413b04fb541e633b965663c9095491d9736813c44bdea24f5174",
   "source_mode": "local_wiki_fallback",
   "files_hashed_count": 12,
   "shared_facts_count": 22,
@@ -25,7 +25,7 @@
       "accent_hex": "#C49853",
       "accent_hsl": "38 55% 55%",
       "probe_signature": "BLOOM // CELESTIAL (REST_LIFT 3.2x)",
-      "cv_base_sha256": "a824eeb72a1e1cace659161c1b660690affc7bd93cc815d432aa330b59f100b1",
+      "cv_base_sha256": "6978c6490041413b04fb541e633b965663c9095491d9736813c44bdea24f5174",
       "components": {
         "system_prompt": {
           "base": "Neutral CV parser reading shared CLAIMS_LEDGER + 7-band manifest",
@@ -1479,13 +1479,14 @@
         }
       },
       "packets_yaml": {
-        "evidence": "packet_type: EVIDENCE_PACKET\nround_id: round-20261207\ncv_base_sha256: a824eeb72a1e1cace659161c1b660690affc7bd93cc815d432aa330b59f100b1\ntenet: creative\nretrieved_chunk_ids:\n- brands#0\n- brands#1\n- brands#2\n- contact#0\n- contact#1\n- contact#2\n- experience#0\n- experience#1\n- experience#2\n- interests#0\n- interests#1\n- interests#2\n- philosophy#0\n- philosophy#1\n- philosophy#2\n- portfolio#0\n- portfolio#1\n- portfolio#2\n- transmissions#0\n- transmissions#1\n- transmissions#2\nactive_insight_count: 0\n",
-        "dispatch": "packet_type: DISPATCH_ENVELOPE\nround_id: round-20261207\ncv_base_sha256: a824eeb72a1e1cace659161c1b660690affc7bd93cc815d432aa330b59f100b1\ntenet: creative\nrecursion_mode: parallel\nk_budget: 2\nadopted_edits:\n- system_prompt:adopt-domain+general\n- guardrails:adopt-domain+general\n- memory:adopt-domain+general\n- skills:adopt-domain+general\n- tool_guidance:adopt-domain+general\n- scripts:adopt-domain+general\n- subagents:adopt-domain+general\n- plugins:adopt-domain+general\n",
-        "receipt": "packet_type: RECEIPT_PACKET\nround_id: round-20261207\ncv_base_sha256: a824eeb72a1e1cace659161c1b660690affc7bd93cc815d432aa330b59f100b1\ntenet: creative\nsubsections_verified: 7\nmagi_verdict: PASS\nlibrary_entries_after: 2\n"
+        "evidence": "packet_type: EVIDENCE_PACKET\nround_id: round-20261207\ncv_base_sha256: 6978c6490041413b04fb541e633b965663c9095491d9736813c44bdea24f5174\ntenet: creative\nretrieved_chunk_ids:\n- brands#0\n- brands#1\n- brands#2\n- contact#0\n- contact#1\n- contact#2\n- experience#0\n- experience#1\n- experience#2\n- interests#0\n- interests#1\n- interests#2\n- philosophy#0\n- philosophy#1\n- philosophy#2\n- portfolio#0\n- portfolio#1\n- portfolio#2\n- transmissions#0\n- transmissions#1\n- transmissions#2\nactive_insight_count: 0\n",
+        "dispatch": "packet_type: DISPATCH_ENVELOPE\nround_id: round-20261207\ncv_base_sha256: 6978c6490041413b04fb541e633b965663c9095491d9736813c44bdea24f5174\ntenet: creative\nrecursion_mode: parallel\nk_budget: 2\nadopted_edits:\n- system_prompt:adopt-domain+general\n- guardrails:adopt-domain+general\n- memory:adopt-domain+general\n- skills:adopt-domain+general\n- tool_guidance:adopt-domain+general\n- scripts:adopt-domain+general\n- subagents:adopt-domain+general\n- plugins:adopt-domain+general\n",
+        "receipt": "packet_type: RECEIPT_PACKET\nround_id: round-20261207\ncv_base_sha256: 6978c6490041413b04fb541e633b965663c9095491d9736813c44bdea24f5174\ntenet: creative\nsubsections_verified: 7\nmagi_verdict: PASS\nlibrary_entries_after: 3\n"
       },
       "library_lessons": [
         "round-20261207: Composed 7 subsections from CV bd1bf9e2f43b with 0 insight(s); all 3 Magi gates PASS.",
-        "round-20261207: Composed 7 subsections from CV a824eeb72a1e with 0 insight(s); all 3 Magi gates PASS."
+        "round-20261207: Composed 7 subsections from CV a824eeb72a1e with 0 insight(s); all 3 Magi gates PASS.",
+        "round-20261207: Composed 7 subsections from CV 6978c6490041 with 0 insight(s); all 3 Magi gates PASS."
       ]
     },
     "quality": {
@@ -1497,7 +1498,7 @@
       "accent_hex": "#CFCAC4",
       "accent_hsl": "36 12% 79%",
       "probe_signature": "SCAN // SPECIMEN (REST_LIFT 6.0x)",
-      "cv_base_sha256": "a824eeb72a1e1cace659161c1b660690affc7bd93cc815d432aa330b59f100b1",
+      "cv_base_sha256": "6978c6490041413b04fb541e633b965663c9095491d9736813c44bdea24f5174",
       "components": {
         "system_prompt": {
           "base": "Neutral CV parser reading shared CLAIMS_LEDGER + 7-band manifest",
@@ -2951,13 +2952,14 @@
         }
       },
       "packets_yaml": {
-        "evidence": "packet_type: EVIDENCE_PACKET\nround_id: round-20261207\ncv_base_sha256: a824eeb72a1e1cace659161c1b660690affc7bd93cc815d432aa330b59f100b1\ntenet: quality\nretrieved_chunk_ids:\n- brands#0\n- brands#1\n- contact#0\n- contact#1\n- experience#0\n- experience#1\n- insight-2026-12-07-0\n- interests#0\n- interests#1\n- maintenance-log#0\n- philosophy#0\n- philosophy#1\n- portfolio#0\n- portfolio#1\n- transmissions#0\n- transmissions#1\nactive_insight_count: 1\n",
-        "dispatch": "packet_type: DISPATCH_ENVELOPE\nround_id: round-20261207\ncv_base_sha256: a824eeb72a1e1cace659161c1b660690affc7bd93cc815d432aa330b59f100b1\ntenet: quality\nrecursion_mode: parallel\nk_budget: 2\nadopted_edits:\n- system_prompt:adopt-domain+general\n- guardrails:adopt-domain+general\n- memory:adopt-domain+general\n- skills:adopt-domain+general\n- tool_guidance:adopt-domain+general\n- scripts:adopt-domain+general\n- subagents:adopt-domain+general\n- plugins:adopt-domain+general\n",
-        "receipt": "packet_type: RECEIPT_PACKET\nround_id: round-20261207\ncv_base_sha256: a824eeb72a1e1cace659161c1b660690affc7bd93cc815d432aa330b59f100b1\ntenet: quality\nsubsections_verified: 7\nmagi_verdict: PASS\nlibrary_entries_after: 2\n"
+        "evidence": "packet_type: EVIDENCE_PACKET\nround_id: round-20261207\ncv_base_sha256: 6978c6490041413b04fb541e633b965663c9095491d9736813c44bdea24f5174\ntenet: quality\nretrieved_chunk_ids:\n- brands#0\n- brands#1\n- contact#0\n- contact#1\n- experience#0\n- experience#1\n- insight-2026-12-07-0\n- interests#0\n- interests#1\n- maintenance-log#0\n- philosophy#0\n- philosophy#1\n- portfolio#0\n- portfolio#1\n- transmissions#0\n- transmissions#1\nactive_insight_count: 1\n",
+        "dispatch": "packet_type: DISPATCH_ENVELOPE\nround_id: round-20261207\ncv_base_sha256: 6978c6490041413b04fb541e633b965663c9095491d9736813c44bdea24f5174\ntenet: quality\nrecursion_mode: parallel\nk_budget: 2\nadopted_edits:\n- system_prompt:adopt-domain+general\n- guardrails:adopt-domain+general\n- memory:adopt-domain+general\n- skills:adopt-domain+general\n- tool_guidance:adopt-domain+general\n- scripts:adopt-domain+general\n- subagents:adopt-domain+general\n- plugins:adopt-domain+general\n",
+        "receipt": "packet_type: RECEIPT_PACKET\nround_id: round-20261207\ncv_base_sha256: 6978c6490041413b04fb541e633b965663c9095491d9736813c44bdea24f5174\ntenet: quality\nsubsections_verified: 7\nmagi_verdict: PASS\nlibrary_entries_after: 3\n"
       },
       "library_lessons": [
         "round-20261207: Composed 7 subsections from CV bd1bf9e2f43b with 1 insight(s); all 3 Magi gates PASS.",
-        "round-20261207: Composed 7 subsections from CV a824eeb72a1e with 1 insight(s); all 3 Magi gates PASS."
+        "round-20261207: Composed 7 subsections from CV a824eeb72a1e with 1 insight(s); all 3 Magi gates PASS.",
+        "round-20261207: Composed 7 subsections from CV 6978c6490041 with 1 insight(s); all 3 Magi gates PASS."
       ]
     },
     "operational": {
@@ -2969,7 +2971,7 @@
       "accent_hex": "#3B82F6",
       "accent_hsl": "217 91% 60%",
       "probe_signature": "COMPILE // RAILS (REST_LIFT 5.0x)",
-      "cv_base_sha256": "a824eeb72a1e1cace659161c1b660690affc7bd93cc815d432aa330b59f100b1",
+      "cv_base_sha256": "6978c6490041413b04fb541e633b965663c9095491d9736813c44bdea24f5174",
       "components": {
         "system_prompt": {
           "base": "Neutral CV parser reading shared CLAIMS_LEDGER + 7-band manifest",
@@ -4423,13 +4425,14 @@
         }
       },
       "packets_yaml": {
-        "evidence": "packet_type: EVIDENCE_PACKET\nround_id: round-20261207\ncv_base_sha256: a824eeb72a1e1cace659161c1b660690affc7bd93cc815d432aa330b59f100b1\ntenet: operational\nretrieved_chunk_ids:\n- brands#0\n- brands#1\n- contact#0\n- contact#1\n- experience#0\n- experience#1\n- interests#0\n- interests#1\n- maintenance-log#0\n- philosophy#0\n- philosophy#1\n- portfolio#0\n- portfolio#1\n- sources#0\n- transmissions#0\n- transmissions#1\n- wiki.config#0\nactive_insight_count: 0\n",
-        "dispatch": "packet_type: DISPATCH_ENVELOPE\nround_id: round-20261207\ncv_base_sha256: a824eeb72a1e1cace659161c1b660690affc7bd93cc815d432aa330b59f100b1\ntenet: operational\nrecursion_mode: parallel\nk_budget: 2\nadopted_edits:\n- system_prompt:adopt-domain+general\n- guardrails:adopt-domain+general\n- memory:adopt-domain+general\n- skills:adopt-domain+general\n- tool_guidance:adopt-domain+general\n- scripts:adopt-domain+general\n- subagents:adopt-domain+general\n- plugins:adopt-domain+general\n",
-        "receipt": "packet_type: RECEIPT_PACKET\nround_id: round-20261207\ncv_base_sha256: a824eeb72a1e1cace659161c1b660690affc7bd93cc815d432aa330b59f100b1\ntenet: operational\nsubsections_verified: 7\nmagi_verdict: PASS\nlibrary_entries_after: 2\n"
+        "evidence": "packet_type: EVIDENCE_PACKET\nround_id: round-20261207\ncv_base_sha256: 6978c6490041413b04fb541e633b965663c9095491d9736813c44bdea24f5174\ntenet: operational\nretrieved_chunk_ids:\n- brands#0\n- brands#1\n- contact#0\n- contact#1\n- experience#0\n- experience#1\n- interests#0\n- interests#1\n- maintenance-log#0\n- philosophy#0\n- philosophy#1\n- portfolio#0\n- portfolio#1\n- sources#0\n- transmissions#0\n- transmissions#1\n- wiki.config#0\nactive_insight_count: 0\n",
+        "dispatch": "packet_type: DISPATCH_ENVELOPE\nround_id: round-20261207\ncv_base_sha256: 6978c6490041413b04fb541e633b965663c9095491d9736813c44bdea24f5174\ntenet: operational\nrecursion_mode: parallel\nk_budget: 2\nadopted_edits:\n- system_prompt:adopt-domain+general\n- guardrails:adopt-domain+general\n- memory:adopt-domain+general\n- skills:adopt-domain+general\n- tool_guidance:adopt-domain+general\n- scripts:adopt-domain+general\n- subagents:adopt-domain+general\n- plugins:adopt-domain+general\n",
+        "receipt": "packet_type: RECEIPT_PACKET\nround_id: round-20261207\ncv_base_sha256: 6978c6490041413b04fb541e633b965663c9095491d9736813c44bdea24f5174\ntenet: operational\nsubsections_verified: 7\nmagi_verdict: PASS\nlibrary_entries_after: 3\n"
       },
       "library_lessons": [
         "round-20261207: Composed 7 subsections from CV bd1bf9e2f43b with 0 insight(s); all 3 Magi gates PASS.",
-        "round-20261207: Composed 7 subsections from CV a824eeb72a1e with 0 insight(s); all 3 Magi gates PASS."
+        "round-20261207: Composed 7 subsections from CV a824eeb72a1e with 0 insight(s); all 3 Magi gates PASS.",
+        "round-20261207: Composed 7 subsections from CV 6978c6490041 with 0 insight(s); all 3 Magi gates PASS."
       ]
     }
   }

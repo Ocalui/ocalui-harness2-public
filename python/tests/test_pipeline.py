@@ -140,7 +140,9 @@ def test_public_hygiene_gate_passes_repo_and_flags_violations(tmp_path: Path):
 
     (tmp_path / "src").mkdir()
     (tmp_path / "src" / "bad.ts").write_text(
-        'const p = "/' + 'Users/alice/secret";\n// ' + 'TODO: finish\n',
+        'const p = "/' + 'Users/alice/secret";\n'
+        'const x = { ' + 'dangerously' + 'SetInnerHTML: { __html: "" } };\n'
+        '// ' + 'TODO: finish\n',
         encoding="utf-8",
     )
     (tmp_path / ".env").write_text("GEMINI_API_KEY=" + "AIza" + "SyDummyKey1234567890123456\n", encoding="utf-8")
@@ -148,5 +150,6 @@ def test_public_hygiene_gate_passes_repo_and_flags_violations(tmp_path: Path):
     joined = " | ".join(violations)
     assert ".env" in joined
     assert "hardcoded local home path" in joined
+    assert "unsafe DOM/XSS sink" in joined
     assert "banned placeholder stub" in joined
 
