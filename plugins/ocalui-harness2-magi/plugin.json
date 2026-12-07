@@ -1,0 +1,13 @@
+{
+  "name": "ocalui-harness2-magi",
+  "version": "1.0.0",
+  "description": "Self-governing tri-tenet Magi owners (OcaluiCrea, OcaluQA, OcaluiOps) for Harness² + /ocaluiux + EGM stateless review rounds.",
+  "agents": [
+    "agents/ocalui-crea/AGENT.md",
+    "agents/ocalu-qa/AGENT.md",
+    "agents/ocalui-ops/AGENT.md"
+  ],
+  "skills": [
+    "skills/ocalui-tenet-owners/SKILL.md"
+  ]
+}

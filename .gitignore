@@ -1,0 +1,14 @@
+.venv/
+venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+tsconfig.tsbuildinfo
+.env
+.env.*
+!.env.example
+.ustht/raw/
+runs/
