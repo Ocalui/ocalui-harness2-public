@@ -36,7 +36,11 @@ bun run build
 bun run dev
 ```
 
-### 3. Optional EGM + Graft Tooling
+### 3. Interactive 6-Lesson Gamified Course (`docs/course/`)
+
+Open [docs/course/index.html](docs/course/index.html) locally in any browser for a zero-storage, strict-CSP 6-lesson interactive field course (flashcards, quizzes, XP, streaks, and Magi mastery badges) covering Harness², EGM, and Privacy by Design.
+
+### 4. Optional EGM + Graft Tooling
 
 ```bash
 agy plugin install https://github.com/google/elephant-goldfish-model

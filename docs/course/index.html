@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none';"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Harness² + EGM Interactive Field Course</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="course-header">
+      <div class="header-copy">
+        <p class="eyebrow">OCALUI // HARNESS² + EGM FIELD COURSE</p>
+        <h1>Self-Governing Multi-Agent Architecture</h1>
+        <p class="subtitle">
+          Six compact lessons on frozen CV SHA-256 grounding, Elephant-Goldfish reviews, 2x Magi hierarchy, and zero-PII static builds.
+        </p>
+      </div>
+
+      <section class="gamification-hud" aria-label="Course Progress and Score">
+        <div class="hud-stat">
+          <span class="hud-label">XP</span>
+          <strong id="hud-xp">0</strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Streak</span>
+          <strong id="hud-streak">0</strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Progress</span>
+          <strong id="hud-progress">0 / 6</strong>
+        </div>
+        <div class="badge-rack" id="badge-rack" aria-label="Magi Mastery Badges"></div>
+      </section>
+    </header>
+
+    <div class="course-shell">
+      <aside class="sidebar" aria-label="Lesson Navigation">
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <button type="button" class="btn-primary" id="start-learning-btn">
+          Start Learning (Lesson 1)
+        </button>
+        <nav id="lesson-nav" class="lesson-nav" aria-label="Ordered Lessons"></nav>
+        <button type="button" class="btn-secondary" id="final-review-btn">
+          Final Synthesis Quiz (+50 XP)
+        </button>
+      </aside>
+
+      <main class="reader" id="reader" tabindex="-1"></main>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
